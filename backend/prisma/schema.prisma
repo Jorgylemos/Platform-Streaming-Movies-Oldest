@@ -1,0 +1,55 @@
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "mongodb"
+    url      = env("DATABASE_URL")
+}
+
+enum Role {
+    user
+    admin
+}
+
+model User {
+    id         String    @id @default(auto()) @map("_id") @db.ObjectId
+    name       String
+    email      String    @unique
+    password   String
+    type       Role      @default(user)
+    site_admin Boolean   @default(false)
+    isActive   Boolean   @default(true)
+    createdAt  DateTime  @default(now())
+    updatedAt  DateTime  @updatedAt
+    profile    Profile[]
+    address    Address[]
+    tokens     Tokens[]
+}
+
+model Profile {
+    id         String @id @default(auto()) @map("_id") @db.ObjectId
+    userId     String @db.ObjectId
+    avatar_url String
+    User       User   @relation(fields: [userId], references: [id])
+}
+
+model Address {
+    id      String @id @default(auto()) @map("_id") @db.ObjectId
+    userId  String @db.ObjectId
+    city    String
+    street  String
+    country String
+    state   String
+    cep     String
+    User    User   @relation(fields: [userId], references: [id])
+}
+
+model Tokens {
+    id        String   @id @default(auto()) @map("_id") @db.ObjectId
+    userId    String   @db.ObjectId
+    token     String   @unique
+    createdAt DateTime @default(now())
+    expiresAt DateTime
+    User      User     @relation(fields: [userId], references: [id])
+}

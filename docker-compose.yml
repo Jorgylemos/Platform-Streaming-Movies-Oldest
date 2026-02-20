@@ -1,0 +1,71 @@
+services:
+  tests:
+    container_name: tests
+    build:
+      context: ./backend/
+    command: npm run test
+
+  mongodb:
+    container_name: mongodb
+    image: mongo:latest
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=admin
+      - MONGO_INITDB_ROOT_PASSWORD=senha123
+    ports:
+      - "27017:27017"
+
+  backend_1:
+    container_name: backend_1
+    env_file:
+      - ./backend/.env
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    networks:
+      - server_network
+    depends_on:
+      - mongodb
+
+  backend_2:
+    container_name: backend_2
+    env_file:
+      - ./backend/.env
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    networks:
+      - server_network
+    depends_on:
+      - backend_1
+    
+  frontend: 
+    container_name: frontend
+    env_file:
+      - ./frontend/.env
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    networks:
+      - server_network
+    depends_on:
+      - backend_1
+      - backend_2
+
+  nginx:
+    container_name: nginx
+    build: nginx
+    image: nginx:latest
+    ports:
+      - "80:80"
+    networks:
+      - server_network
+    volumes:
+      - ./nginx:/etc/nginx/
+    depends_on:
+      - backend_1
+      - backend_2
+      - frontend
+
+networks:
+  server_network:
+    driver: bridge

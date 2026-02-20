@@ -1,0 +1,35 @@
+@accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOnsiaWQiOiI2NzRiZDE2OTk4Y2EyNzI2ZDdkODRkZmMiLCJuYW1lIjoiSm9yZ2UgTGVtb3MiLCJlbWFpbCI6ImV4YW1wbGVAZ21haWwuY29tIiwidHlwZSI6ImFkbWluIiwic2l0ZV9hZG1pbiI6dHJ1ZSwiaXNBY3RpdmUiOnRydWUsImNyZWF0ZWRBdCI6IjIwMjQtMTItMDFUMDM6MDA6NTcuOTA0WiIsInVwZGF0ZWRBdCI6IjIwMjQtMTItMDFUMDM6MDA6NTcuOTA0WiJ9LCJpYXQiOjE3MzMwMjMxMDgsImV4cCI6MjMzNzgyMzEwOH0.T5ZFk2npoi6dql0FUZt7juxH-S9UoPNBQ02B1GDOUjg; Max-Age=604800; Path=/; Expires=Sun, 08 Dec 2024 03:18:28 GMT; HttpOnly; Secure; SameSite=Strict,accessToken=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOnsiaWQiOiI2NzRiZDE2OTk4Y2EyNzI2ZDdkODRkZmMiLCJuYW1lIjoiSm9yZ2UgTGVtb3MiLCJlbWFpbCI6ImV4YW1wbGVAZ21haWwuY29tIiwidHlwZSI6ImFkbWluIiwic2l0ZV9hZG1pbiI6dHJ1ZSwiaXNBY3RpdmUiOnRydWUsImNyZWF0ZWRBdCI6IjIwMjQtMTItMDFUMDM6MDA6NTcuOTA0WiIsInVwZGF0ZWRBdCI6IjIwMjQtMTItMDFUMDM6MDA6NTcuOTA0WiJ9LCJpYXQiOjE3MzMwMjMxMDgsImV4cCI6MTczNjYyMzEwOH0.kglK5zHiYwpMWBHShI2n_qyzfHYUvs4T-iuwuQrrnOs
+
+# POST http://localhost:4000/api/users HTTP/1.1
+# Content-Type: application/json
+
+# {
+#     "name": "Jorge Lemos",
+#     "email": "example@gmail.com",
+#     "password": "1234556",
+#     "confirm": "1234556"
+# }
+
+# POST http://localhost:4000/api/users/login HTTP/1.1
+# Content-Type: application/json
+
+# {
+#     "email": "example@gmail.com",
+#     "password": "1234556"
+# }
+
+# GET http://localhost:4000/api/users/profile
+# Cookie: accessToken={{accessToken}}
+
+PUT http://localhost:4000/api/admin/users/update
+Cookie: accessToken={{accessToken}}
+Content-Type: application/json
+
+{
+    "email":"example@gmail.com",
+    "newEmail": "",
+    "newPassword": ""
+}
+
+# POST http://localhost:4000/api/users/logout
+# Cookie: accessToken={{accessToken}}
